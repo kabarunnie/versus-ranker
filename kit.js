@@ -1,6 +1,6 @@
-/* 1:1 투표 순위 만들기 — AI 순위표(Arena)가 쓰는 방식 그대로, 둘 중 하나만 고르면 순위가 나와요.
+/* 1:1 투표 순위 만들기 — AI 순위표(Arena)가 쓰는 Bradley-Terry 방식을 간단히 따라 한 체험판(신뢰구간·style control 없음). 둘 중 하나만 고르면 순위가 나와요.
    점수: Bradley-Terry(한꺼번에 계산) + Elo(한 판씩 갱신). 모든 계산은 내 브라우저 안에서만. Arena와 관계없는 개인 제작물(MIT).
-   근거: lmarena.ai/faq 「Bradley-Terry rating system … similar to the Elo rating system」(2026-12-02 확인). */
+   근거: arena.ai/faq 「Bradley-Terry rating system … similar to the Elo rating system」(2026-12-02 확인). */
 (function (root) {
   'use strict';
   const PRESETS = {

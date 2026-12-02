@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1:1 투표 순위 만들기 — AI 순위표 방식 체험 · AI머니</title>
-<meta name="description" content="둘 중 하나만 고르면 순위가 나와요. AI 순위표(Arena)가 쓰는 Bradley-Terry·Elo 점수 방식을 선물·점심 메뉴·연말 모임으로 체험하는 무료 도구. 설치·가입 없음, 내 브라우저 안에서만 계산.">
+<meta name="description" content="둘 중 하나만 고르면 순위가 나와요. Arena와 같은 계열의 Bradley-Terry 방식과 체스 Elo 방식을 간단히 따라 해 선물·점심 메뉴·연말 모임으로 체험하는 무료 도구(신뢰구간·style control 없음). 설치·가입 없음, 내 브라우저 안에서만 계산.">
 <link rel="icon" href="data:,">
 <style>
   :root { --bg:#F6ECE1; --paper:#FFFBF6; --ink:#1A1917; --muted:#6A6158; --line:#D6C4B0; --rule:#E8DACB; --coral:#A94832; --coral2:#C9644C; --soft:#FCF6EE; --ochre:#86611F; --ochreT:#F3E7CD; }
@@ -47,9 +47,9 @@
 <header>
   <span class="kicker">AI머니 · 무료 체험판</span>
   <h1>1:1 투표 순위 만들기</h1>
-  <p class="lead">둘 중 하나만 계속 고르면 <b>순위표</b>가 나와요. AI 순위표(Arena)가 쓰는 <b>1:1 투표 → Bradley-Terry 점수</b> 방식을 선물·점심 메뉴·연말 모임으로 체험해 보세요. <b>계산은 내 브라우저 안에서만 해요.</b></p>
+  <p class="lead">둘 중 하나만 계속 고르면 <b>순위표</b>가 나와요. AI 순위표(Arena)가 쓰는 <b>1:1 투표 → Bradley-Terry 점수</b> 방식을 간단히 따라 해서 선물·점심 메뉴·연말 모임으로 체험해 보세요. <b>계산은 내 브라우저 안에서만 해요.</b></p>
 </header>
-<div class="notice">Arena(lmarena.ai)와 관계없는 개인 제작물이에요. 진짜 AI 순위표는 많은 사람이 익명 답변 두 개 중 하나를 골라 만들어요. 이 페이지는 같은 계산법을 내 고민에 써 보는 간단한 도구예요.</div>
+<div class="notice">Arena(arena.ai)와 관계없는 개인 제작물이에요. 진짜 AI 순위표는 많은 사람이 익명 답변 두 개 중 하나를 골라 만들어요. 이 페이지는 같은 계열(Bradley-Terry)의 계산법을 간단히 따라 한 도구예요(신뢰구간·style control은 없어요).</div>
 
 <section class="card" id="setup">
   <div class="bar"><span class="no">1</span><b>항목 적기</b><span>— 3~12개, 한 줄에 하나</span></div>
@@ -89,8 +89,8 @@
 <section class="card">
   <div class="bar"><span class="no">?</span><b>AI 순위표는 이렇게 매겨요</b><span>— Arena 공식 FAQ 기준</span></div>
   <div class="body how">
-    익명 모델 두 개가 같은 질문에 답하고, 사람이 더 나은 쪽을 골라요. 고른 뒤에야 이름이 공개되고, <b>이름이 가려진 동안의 표만</b> 순위에 들어가요. 표는 <b>Bradley-Terry</b>(1:1 비교용 통계 모델, 체스의 Elo와 비슷)로 점수가 돼요. 표가 많을수록 순위가 믿을 만해진대요.
-    <br><a href="https://lmarena.ai/faq">lmarena.ai/faq</a> · <a href="https://arxiv.org/abs/2403.04132">Chatbot Arena 논문(2024)</a>
+    익명 모델 두 개가 같은 질문에 답하고, 사람이 더 나은 쪽(또는 비김)을 골라요. 고른 뒤에야 이름이 공개되고, <b>이름이 가려진 동안의 표만</b> 순위에 들어가요. 표는 <b>Bradley-Terry</b>(1:1 비교용 통계 모델, 체스의 Elo와 비슷)로 점수가 돼요. 표가 많을수록 순위가 믿을 만해진대요.
+    <br><a href="https://arena.ai/faq">arena.ai/faq</a> · <a href="https://arena.ai/blog/style-control">style control</a> · <a href="https://arxiv.org/abs/2403.04132">Chatbot Arena 논문(2024)</a>
   </div>
 </section>
 
