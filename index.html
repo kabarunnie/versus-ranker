@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1:1 투표 순위 만들기 — AI 순위표 방식 체험 · AI머니</title>
+<meta name="description" content="둘 중 하나만 고르면 순위가 나와요. AI 순위표(Arena)가 쓰는 Bradley-Terry·Elo 점수 방식을 선물·점심 메뉴·연말 모임으로 체험하는 무료 도구. 설치·가입 없음, 내 브라우저 안에서만 계산.">
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg:#F6ECE1; --paper:#FFFBF6; --ink:#1A1917; --muted:#6A6158; --line:#D6C4B0; --rule:#E8DACB; --coral:#A94832; --coral2:#C9644C; --soft:#FCF6EE; --ochre:#86611F; --ochreT:#F3E7CD; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
+  .kicker { display:inline-block; background:var(--coral); color:#FFFBF6; font-weight:700; font-size:13px; padding:3px 10px; border-radius:6px; margin:0 0 10px; }
+  h1 { font-size: 32px; margin: 0 0 6px; letter-spacing:-0.6px; line-height:1.25; }
+  .lead { margin: 0; color: var(--muted); }
+  .card { background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px; margin: 22px 0; overflow: hidden; }
+  .card .bar { display:flex; gap:8px; align-items:center; padding: 12px 18px; border-bottom: 1px solid var(--rule); background: var(--soft); color: var(--muted); font-size: 13px; flex-wrap: wrap; }
+  .card .bar b { color: var(--ink); font-size: 15px; }
+  .no { background: var(--coral); color:#FFFBF6; border-radius: 50%; width: 24px; height: 24px; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; }
+  .body { padding: 16px 18px 20px; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom: 10px; }
+  .chips button { font: inherit; font-weight:700; border:1.5px solid var(--line); background:#fff; color:var(--ink); border-radius: 999px; padding: 6px 14px; cursor:pointer; }
+  .chips button[aria-pressed=true] { background: var(--ink); color:#FFFBF6; border-color: var(--ink); }
+  label { font-weight:700; font-size:14px; display:block; margin: 8px 0 4px; }
+  input[type=text], textarea { width:100%; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); font: inherit; }
+  textarea { min-height: 170px; }
+  button.act { font: inherit; font-weight: 800; background: var(--coral); color: #FFFBF6; border: 0; border-radius: 10px; padding: 11px 18px; cursor: pointer; margin: 10px 8px 0 0; }
+  button.ghost { background: transparent; color: var(--coral); border: 1.5px solid var(--coral); }
+  .vs { display:grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch; margin-top: 8px; }
+  .vs button.pick { font: inherit; font-size: 22px; font-weight: 800; min-height: 130px; border: 2px solid var(--line); border-radius: 16px; background: #fff; color: var(--ink); cursor: pointer; padding: 12px; }
+  .vs button.pick:hover, .vs button.pick:focus { border-color: var(--coral2); background: #FFF6F1; }
+  .vs .mid { display:flex; align-items:center; font-weight:800; color: var(--muted); }
+  .prog { height: 8px; background: var(--rule); border-radius: 4px; overflow: hidden; margin: 6px 0 4px; } .prog i { display:block; height:100%; background: var(--coral2); width: 0; }
+  table { border-collapse: collapse; width:100%; font-size:15px; } td, th { border-bottom:1px solid var(--rule); padding:8px 6px; text-align:left; } th { color: var(--muted); font-size: 13px; }
+  tr.top td { background: #FBEAE2; font-weight: 800; }
+  #out svg { width: 100%; max-width: 540px; height: auto; display:block; margin: 14px auto 0; border-radius: 12px; }
+  .small { font-size: 13px; color: var(--muted); }
+  .notice { background:#FBEAE2; border:1.5px solid var(--coral2); border-radius:12px; padding: 12px 16px; margin: 18px 0; font-size: 14px; }
+  .how { background: var(--ochreT); border-radius: 12px; padding: 12px 16px; font-size: 14px; }
+  a { color: var(--coral); } footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="kicker">AI머니 · 무료 체험판</span>
+  <h1>1:1 투표 순위 만들기</h1>
+  <p class="lead">둘 중 하나만 계속 고르면 <b>순위표</b>가 나와요. AI 순위표(Arena)가 쓰는 <b>1:1 투표 → Bradley-Terry 점수</b> 방식을 선물·점심 메뉴·연말 모임으로 체험해 보세요. <b>계산은 내 브라우저 안에서만 해요.</b></p>
+</header>
+<div class="notice">Arena(lmarena.ai)와 관계없는 개인 제작물이에요. 진짜 AI 순위표는 많은 사람이 익명 답변 두 개 중 하나를 골라 만들어요. 이 페이지는 같은 계산법을 내 고민에 써 보는 간단한 도구예요.</div>
+
+<section class="card" id="setup">
+  <div class="bar"><span class="no">1</span><b>항목 적기</b><span>— 3~12개, 한 줄에 하나</span></div>
+  <div class="body">
+    <div class="chips" id="presets"></div>
+    <label for="title">제목</label><input type="text" id="title" maxlength="14">
+    <label for="items">항목</label><textarea id="items" spellcheck="false"></textarea>
+    <p class="small" id="info"></p>
+    <button class="act" id="startBtn" type="button">1:1 고르기 시작</button>
+    <button class="act ghost" id="sampleBtn" type="button">예시 투표로 바로 보기</button>
+  </div>
+</section>
+
+<section class="card" id="battle" hidden>
+  <div class="bar"><span class="no">2</span><b>둘 중 더 좋은 쪽</b><span id="count"></span></div>
+  <div class="body">
+    <div class="prog"><i id="bar"></i></div>
+    <div class="vs"><button class="pick" id="pa" type="button"></button><span class="mid">VS</span><button class="pick" id="pb" type="button"></button></div>
+    <button class="act ghost" id="tieBtn" type="button">비슷해요</button>
+    <button class="act ghost" id="undoBtn" type="button">한 판 되돌리기</button>
+    <button class="act ghost" id="stopBtn" type="button">여기까지로 순위 보기</button>
+  </div>
+</section>
+
+<section class="card" id="result" hidden>
+  <div class="bar"><span class="no">3</span><b>나의 순위</b><span id="rinfo"></span></div>
+  <div class="body">
+    <table><thead><tr><th>순위</th><th>항목</th><th>점수(BT)</th><th>Elo</th><th>승·패·비김</th></tr></thead><tbody id="tb"></tbody></table>
+    <p class="small">점수는 평균 1000이 되게 맞췄어요. BT는 모든 판을 한꺼번에 계산해 고른 순서와 상관없고, Elo는 한 판씩 더하고 빼서 순서에 따라 조금 달라져요.</p>
+    <button class="act" id="pngBtn" type="button">카드 PNG 저장</button>
+    <button class="act ghost" id="againBtn" type="button">처음부터</button>
+    <p class="small" id="msg"></p>
+    <div id="out"></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="bar"><span class="no">?</span><b>AI 순위표는 이렇게 매겨요</b><span>— Arena 공식 FAQ 기준</span></div>
+  <div class="body how">
+    익명 모델 두 개가 같은 질문에 답하고, 사람이 더 나은 쪽을 골라요. 고른 뒤에야 이름이 공개되고, <b>이름이 가려진 동안의 표만</b> 순위에 들어가요. 표는 <b>Bradley-Terry</b>(1:1 비교용 통계 모델, 체스의 Elo와 비슷)로 점수가 돼요. 표가 많을수록 순위가 믿을 만해진대요.
+    <br><a href="https://lmarena.ai/faq">lmarena.ai/faq</a> · <a href="https://arxiv.org/abs/2403.04132">Chatbot Arena 논문(2024)</a>
+  </div>
+</section>
+
+<footer>만든 곳: AI머니(@aisuwang) · <a href="https://github.com/kabarunnie/versus-ranker">소스 (MIT)</a> · Arena와 관계없는 개인 제작물이에요.</footer>
+</div>
+<script src="kit.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  let preset = 'gift', items = [], pairs = [], votes = [], isSample = false, lastSVG = '';
+  for (const [k, p] of Object.entries(K.PRESETS)) { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = p.name; b.setAttribute('aria-pressed', k === preset); $('presets').appendChild(b); }
+  function fill(k) { preset = k; $('title').value = K.PRESETS[k].name; $('items').value = K.PRESETS[k].items.join('\n'); for (const b of $('presets').children) b.setAttribute('aria-pressed', b.dataset.k === k); info(); }
+  function info() { const n = K.parseItems($('items').value).length; const r = Math.min(n * (n - 1) / 2, 30); $('info').textContent = n < 3 ? '항목을 3개 이상 적어 주세요.' : n + '개 → ' + r + '판 고르면 끝나요' + (n * (n - 1) / 2 > 30 ? ' (짝이 많아 30판만 골라요)' : ''); }
+  $('presets').onclick = e => { const b = e.target.closest('button'); if (b) fill(b.dataset.k); };
+  $('items').oninput = info;
+  function show(id) { for (const s of ['battle', 'result']) $(s).hidden = s !== id; }
+  function next() {
+    const k = votes.length;
+    $('count').textContent = '— ' + Math.min(k + 1, pairs.length) + ' / ' + pairs.length + '판';
+    $('bar').style.width = (100 * k / pairs.length) + '%';
+    if (k >= pairs.length) return finish();
+    const [a, b] = pairs[k]; $('pa').textContent = items[a]; $('pb').textContent = items[b];
+  }
+  function vote(w) { const [a, b] = pairs[votes.length]; votes.push({ a, b, w }); next(); }
+  $('startBtn').onclick = () => {
+    items = K.parseItems($('items').value); if (items.length < 3) { info(); return; }
+    pairs = K.schedule(items.length, Date.now() % 100000, 30); votes = []; isSample = false; show('battle'); next(); $('battle').scrollIntoView({ behavior: 'smooth' });
+  };
+  $('sampleBtn').onclick = () => { items = K.parseItems($('items').value); if (items.length < 3) { info(); return; } votes = K.sampleVotes(items, 3); pairs = votes.map(v => [v.a, v.b]); isSample = true; finish(); };
+  $('pa').onclick = () => vote(1); $('pb').onclick = () => vote(0); $('tieBtn').onclick = () => vote(0.5);
+  $('undoBtn').onclick = () => { if (votes.length) { votes.pop(); next(); } };
+  $('stopBtn').onclick = () => { if (votes.length) finish(); };
+  $('againBtn').onclick = () => { show(''); $('setup').scrollIntoView({ behavior: 'smooth' }); };
+  function finish() {
+    const rows = K.rank(items, votes); const tb = $('tb'); tb.textContent = '';
+    for (const r of rows) {
+      const tr = document.createElement('tr'); if (r.rank === 1) tr.className = 'top';
+      for (const v of [r.rank, r.name, r.bt, r.elo, r.w + '·' + r.l + '·' + r.t]) { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }
+      tb.appendChild(tr);
+    }
+    $('rinfo').textContent = '— ' + votes.length + '판' + (isSample ? ' (예시 투표)' : '');
+    lastSVG = K.toCardSVG($('title').value.trim() || '나의 순위', rows, { votes: votes.length, sample: isSample });
+    $('out').innerHTML = lastSVG; show('result'); $('result').scrollIntoView({ behavior: 'smooth' });
+  }
+  $('pngBtn').onclick = () => {
+    if (!lastSVG) return;
+    const img = new Image(); const url = URL.createObjectURL(new Blob([lastSVG], { type: 'image/svg+xml' }));
+    img.onload = () => {
+      const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; c.getContext('2d').drawImage(img, 0, 0, 1080, 1350); URL.revokeObjectURL(url);
+      c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = '나의-1대1-순위.png'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 1500); $('msg').textContent = 'PNG 저장: 1080×1350'; }, 'image/png');
+    };
+    img.src = url;
+  };
+  fill(preset);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+const test = require('node:test'); const assert = require('node:assert');
+const K = require('../kit.js');
+test('항목: 빈 줄·중복 제거, 12개까지', () => { assert.deepEqual(K.parseItems('a\n\nb\na\n c '), ['a', 'b', 'c']); assert.equal(K.parseItems(Array.from({ length: 20 }, (_, i) => 'x' + i).join('\n')).length, 12); });
+test('대결표: 6개면 15판, 모든 짝 한 번씩', () => { const s = K.schedule(6, 1); assert.equal(s.length, 15); const k = new Set(s.map(([a, b]) => [Math.min(a, b), Math.max(a, b)].join())); assert.equal(k.size, 15); });
+test('대결표: 상한을 넘으면 항목별 판 수가 고르게', () => { const s = K.schedule(12, 1, 30); assert.equal(s.length, 30); const c = new Array(12).fill(0); for (const [a, b] of s) { c[a]++; c[b]++; } assert.ok(Math.max(...c) - Math.min(...c) <= 1, c.join()); });
+test('Elo: 같은 점수끼리 이기면 +16 (K=32)', () => { const r = K.elo(2, [{ a: 0, b: 1, w: 1 }]); assert.equal(r[0], 1016); assert.equal(r[1], 984); });
+test('Elo: 기대 승률 공식', () => { assert.equal(K.expected(1000, 1000), 0.5); assert.ok(Math.abs(K.expected(1400, 1000) - 10 / 11) < 1e-12); });
+test('BT: 늘 이기는 항목이 1등, 늘 지는 항목이 꼴등', () => { const v = []; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) v.push({ a: i, b: j, w: 1 }); const r = K.rank(['A', 'B', 'C', 'D'], v); assert.deepEqual(r.map(x => x.name), ['A', 'B', 'C', 'D']); assert.equal(r[0].w, 3); assert.equal(r[3].l, 3); });
+test('BT: 평균(로그) 1000, 비기기만 하면 모두 1000', () => { const v = [{ a: 0, b: 1, w: 0.5 }, { a: 1, b: 2, w: 0.5 }, { a: 0, b: 2, w: 0.5 }]; for (const x of K.bradleyTerry(3, v)) assert.ok(Math.abs(x - 1000) < 1e-6); });
+test('BT: 순서를 바꿔도 같은 결과(Elo는 순서에 따라 달라짐)', () => { const v = [{ a: 0, b: 1, w: 1 }, { a: 1, b: 2, w: 1 }, { a: 2, b: 0, w: 1 }, { a: 0, b: 1, w: 1 }]; const r1 = K.bradleyTerry(3, v), r2 = K.bradleyTerry(3, v.slice().reverse()); r1.forEach((x, i) => assert.ok(Math.abs(x - r2[i]) < 1e-6)); const e1 = K.elo(3, v), e2 = K.elo(3, v.slice().reverse()); assert.ok(e1.some((x, i) => Math.abs(x - e2[i]) > 0.01)); });
+test('예시 투표: 숨은 선호도 1등이 BT 1등', () => { const it = K.PRESETS.gift.items; const r = K.rank(it, K.sampleVotes(it, 3)); assert.equal(r[0].name, it[0]); });
+test('카드 SVG: escape·NaN 없음', () => { const r = K.rank(['<a>', 'B&C'], [{ a: 0, b: 1, w: 1 }]); const s = K.toCardSVG('테스트', r, { votes: 1 }); assert.match(s, /&lt;a&gt;/); assert.match(s, /B&amp;C/); assert.ok(!/NaN|undefined/.test(s)); });
+test('프리셋 4개, 제외 주제 없음', () => { assert.equal(Object.keys(K.PRESETS).length, 4); const all = Object.values(K.PRESETS).flatMap(p => p.items).join(' '); assert.ok(!/Grok|그록|xAI|테슬라|엔비디아|NVIDIA/i.test(all)); });
+test('외부 요청 코드 없음', () => { const src = require('fs').readFileSync(__dirname + '/../kit.js', 'utf8'); assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|WebSocket/.test(src)); });

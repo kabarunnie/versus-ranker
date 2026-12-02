@@ -1,0 +1,8 @@
+{
+  "name": "versus-ranker",
+  "version": "1.0.0",
+  "description": "1:1 투표 순위 만들기. 둘 중 하나만 고르면 Bradley-Terry·Elo 점수로 순위표를 만드는 정적 페이지. AI 순위표(Arena) 방식 체험.",
+  "license": "MIT",
+  "private": true,
+  "scripts": { "test": "node --test test/kit.test.js" }
+}
